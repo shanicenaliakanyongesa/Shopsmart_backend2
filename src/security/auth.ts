@@ -138,18 +138,22 @@ function getCookieToken(request: Request) {
 }
 
 export function setSessionCookie(response: Response, token: string) {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+  const isProduction = process.env.NODE_ENV === "production";
+  const sameSite = isProduction ? "None" : "Lax";
+  const secure = isProduction ? "; Secure" : "";
   response.append(
     "Set-Cookie",
-    `${sessionCookie}=${token}; HttpOnly; SameSite=Lax; Path=/api; Max-Age=${tokenLifetimeSeconds}${secure}`,
+    `${sessionCookie}=${token}; HttpOnly; SameSite=${sameSite}; Path=/api; Max-Age=${tokenLifetimeSeconds}${secure}`,
   );
 }
 
 export function clearSessionCookie(response: Response) {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+  const isProduction = process.env.NODE_ENV === "production";
+  const sameSite = isProduction ? "None" : "Lax";
+  const secure = isProduction ? "; Secure" : "";
   response.append(
     "Set-Cookie",
-    `${sessionCookie}=; HttpOnly; SameSite=Lax; Path=/api; Max-Age=0${secure}`,
+    `${sessionCookie}=; HttpOnly; SameSite=${sameSite}; Path=/api; Max-Age=0${secure}`,
   );
 }
 
